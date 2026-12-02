@@ -1,8 +1,11 @@
-# LyricGrammar 学生网站
+# English is Fun
 
-用歌词学语法。这是当前完整可用的版本，下载这一个仓库后，按下面步骤就能在本机试用。不需要再选分支。
+一个网站，两件分开的英语学习工具。
 
-仓库地址：https://github.com/yeguihua19810428/LyricGrammar-site
+- **用歌词学语法**：原来的 LyricGrammar 学生页。听歌、看句法、改讲解。代码在 `apps/grammar/`，页面在 `/grammar`。
+- **词泡**：六级核心词打飞机。代码在 `apps/cipao/`，页面在 `/cipao`。名字和记忆记在这台浏览器里，不走网站登录。
+
+仓库地址仍是 https://github.com/yeguihua19810428/LyricGrammar-site 。产品名是 English is Fun。
 
 ## 本机试用
 
@@ -37,12 +40,16 @@ bash 试用.sh
 
 服务启动后，用**本机浏览器**打开：
 
-- 学生页：http://127.0.0.1:8080/
-- 一边试用一边改讲解：http://127.0.0.1:8080/?editExplain=1
+- 首页（两件工具）：http://127.0.0.1:8080/
+- 用歌词学语法：http://127.0.0.1:8080/grammar
+- 一边试用一边改讲解：http://127.0.0.1:8080/grammar?editExplain=1
+- 词泡：http://127.0.0.1:8080/cipao
 
-建议先看第 25 讲。改完的讲解保存在本仓库里的：
+改完的讲解保存在：
 
-`src/lyric/data/courseware-says-reviewed.json`
+`apps/grammar/data/courseware-says-reviewed.json`
+
+词泡可以单独看 `apps/cipao/使用说明.md`。图片不是必须的：缺图时飞机会在图位写英文。不要把 `img/` 里的图或 `.bak` 文件提交进仓库。
 
 要停止服务，回到运行 `试用.sh` 的那个终端，按 `Ctrl+C`。
 

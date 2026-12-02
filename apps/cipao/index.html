@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110e">
+<title>词泡 · 打飞机</title>
+<style>
+  :root {
+    --bg: #100e0c;
+    --ink: #1a140f;
+    --paper: #f4ecdf;
+    --muted: #8d8174;
+    --amber: #e7a23a;
+    --danger: #e24834;
+    --line: rgba(244, 236, 223, 0.14);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--paper); }
+  body { display: flex; justify-content: center; }
+  #app {
+    width: min(520px, 100%);
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #16130f;
+    position: relative;
+    padding-top: env(safe-area-inset-top);
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px 8px;
+  }
+  .title-row, .stats { display: flex; align-items: center; gap: 10px; }
+  .stats { gap: 16px; }
+  header h1 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    font-weight: 750;
+  }
+  header p { margin: 0; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  #mode {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--amber);
+    border: 1px solid rgba(231, 162, 58, 0.55);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 650;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+  header strong { color: var(--paper); font-variant-numeric: tabular-nums; font-weight: 700; }
+  .grow { flex: 1; }
+  #c {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    touch-action: none;
+    display: block;
+    cursor: default;
+  }
+  #reward {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    text-align: center;
+    background: rgba(20, 16, 12, 0.9);
+    border: 1px solid rgba(231, 162, 58, 0.75);
+    border-radius: 14px;
+    padding: 12px 18px 14px;
+    min-width: 168px;
+    max-width: min(420px, 88%);
+  }
+  #reward[hidden] { display: none; }
+  #reward-en {
+    margin: 0;
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  #reward-zh { margin: 6px 0 0; font-size: 16px; color: #d9cbb6; line-height: 1.35; }
+  #dock {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 3px solid var(--amber);
+  }
+  #gloss {
+    margin: 0;
+    font-size: clamp(22px, 6.2vw, 32px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+  }
+  .ipa {
+    display: flex;
+    gap: 14px;
+    min-height: 1.2em;
+    margin: 6px 0 8px;
+    color: #5e5348;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  button {
+    font: inherit;
+    border: 0;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  button.ghost {
+    background: transparent;
+    color: #5e5348;
+    padding: 8px 10px;
+  }
+  button.who {
+    margin-left: auto;
+    max-width: 46%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: transparent;
+    color: var(--muted);
+    padding: 0;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  #hint { margin: 8px 0 0; color: #7a6d60; font-size: 13px; }
+  #over {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    background: rgba(12, 10, 8, 0.78);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px 18px calc(28px + env(safe-area-inset-bottom));
+  }
+  #over[hidden] { display: none; }
+  #over .kicker { margin: 0; letter-spacing: 0.18em; color: var(--amber); font-size: 13px; }
+  #over-n {
+    margin: 4px 0 0;
+    font-size: 84px;
+    line-height: 0.9;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  #over .sub { margin: 0 0 8px; font-size: 16px; }
+  #over .quiet { margin: 0 0 16px; color: #cbbba6; }
+  #again { align-self: flex-start; background: var(--amber); color: #1a1208; font-size: 16px; padding: 12px 18px; }
+  #gate {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: rgba(12, 10, 8, 0.72);
+    display: flex;
+    align-items: flex-end;
+  }
+  #gate[hidden] { display: none; }
+  .gate-card {
+    width: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    border-top: 3px solid var(--amber);
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .gate-card .kicker { margin: 0; letter-spacing: 0.18em; color: #9a6b22; font-size: 13px; }
+  .gate-card h2 { margin: 6px 0 8px; font-size: 28px; line-height: 1.2; font-weight: 750; }
+  .gate-card .note { margin: 0 0 14px; color: #6d6256; font-size: 14px; line-height: 1.5; }
+  #name-form { display: flex; gap: 8px; margin-top: 14px; }
+  #name-input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 16px;
+    border: 0;
+    background: #efe6d6;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 10px 14px;
+  }
+  #name-go { background: var(--amber); color: #1a1208; white-space: nowrap; }
+  #gate-continue { margin-top: 8px; background: transparent; color: #5e5348; padding-left: 0; }
+  #gate-clear, #gate-clear-no {
+    background: transparent;
+    color: #8a5a4a;
+    padding-left: 0;
+    margin-top: 6px;
+  }
+  #gate-clear-ask { margin: 12px 0 0; }
+  #gate-clear-yes { background: var(--ink); color: var(--paper); }
+  #over-exit { background: transparent; color: #cbbba6; padding-left: 0; margin-top: 4px; }
+  #sheet {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 8, 6, 0.55);
+    display: flex;
+    align-items: flex-end;
+    z-index: 3;
+  }
+  #sheet[hidden] { display: none; }
+  .sheet-card {
+    width: 100%;
+    max-height: 62%;
+    overflow: auto;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
+    border-top: 3px solid var(--amber);
+  }
+  .sheet-h { margin: 12px 0 6px; font-size: 13px; letter-spacing: 0.08em; color: #6d6256; }
+  .sheet-h:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: #efe6d6;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+  .chip.on { background: var(--ink); color: var(--paper); }
+  @media (prefers-reduced-motion: reduce) {
+    #gloss { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title-row">
+      <h1>词泡</h1>
+      <button id="mode" type="button">名词</button>
+    </div>
+    <div class="stats">
+      <p>本局 <strong id="round">0</strong></p>
+      <p>较熟 <strong id="total">0</strong></p>
+      <p>失误 <strong id="miss">0</strong></p>
+      <button id="who" class="who" type="button" hidden>换人</button>
+    </div>
+  </header>
+  <canvas id="c" aria-label="打飞机。左右移动对齐后，点一下或按空格开火。打中和下面对应的那一架。"></canvas>
+  <div id="reward" hidden>
+    <p id="reward-en"></p>
+    <p id="reward-zh"></p>
+  </div>
+  <footer id="dock">
+    <p id="gloss">…</p>
+    <div class="ipa">
+      <span id="uk"></span>
+      <span id="us"></span>
+    </div>
+    <div class="row">
+      <button id="speak" type="button">朗读</button>
+      <button id="accent" class="ghost" type="button">美音</button>
+      <button id="mute" class="ghost" type="button" aria-pressed="false">声音开</button>
+      <button id="pause" class="ghost" type="button" aria-pressed="false">暂停</button>
+      <button id="exit" class="ghost" type="button">退出</button>
+    </div>
+    <p id="hint">对齐后点一下或按空格，打中写着这个意思的英文飞机。</p>
+  </footer>
+  <div id="sheet" hidden>
+    <div class="sheet-card" id="sheet-card">
+      <p class="sheet-h">打法</p>
+      <div id="dir-boards" class="chips"></div>
+      <p class="sheet-h">按词性</p>
+      <div id="pos-boards" class="chips"></div>
+      <p class="sheet-h">按近义、同义</p>
+      <div id="syn-boards" class="chips"></div>
+      <p class="sheet-h">按词义关联</p>
+      <div id="field-boards" class="chips"></div>
+    </div>
+  </div>
+  <div id="gate" hidden>
+    <div class="gate-card">
+      <p class="kicker">词泡</p>
+      <h2>记在谁的名下</h2>
+      <p id="gate-note" class="note"></p>
+      <div id="name-list" class="chips"></div>
+      <form id="name-form">
+        <input id="name-input" type="text" maxlength="16" placeholder="输入名字" autocomplete="nickname" enterkeyhint="done">
+        <button id="name-go" type="submit">用这个名字</button>
+      </form>
+      <button id="gate-continue" type="button" hidden>继续当前这个</button>
+      <button id="gate-clear" type="button" hidden>清空这个名字的记录</button>
+      <p id="gate-clear-ask" class="note" hidden></p>
+      <div id="gate-clear-row" hidden>
+        <button id="gate-clear-yes" type="button">确认清空，重新开始</button>
+        <button id="gate-clear-no" type="button">先不清</button>
+      </div>
+    </div>
+  </div>
+  <div id="over" hidden>
+    <p class="kicker">失误满了</p>
+    <p id="over-n">0</p>
+    <p class="sub">这一局打中</p>
+    <p class="quiet">这一盘较熟 <span id="over-t">0</span></p>
+    <button id="again" type="button">再来一局</button>
+    <button id="over-exit" type="button">退出</button>
+  </div>
+</div>
+<script src="vocab.js"></script>
+<script src="classifications.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --color-hub-bg: #f4f0e8;
+  --color-hub-ink: #1c1916;
+  --color-hub-muted: #6b645c;
+  --color-hub-line: #e4ddd2;
+  --color-hub-card: #fbf8f3;
+  --color-hub-accent: #1f4d45;
+  --color-cipao-bg: #100e0c;
+}
+
 @layer base {
   button:not(:disabled),
   [role="button"]:not(:disabled) {

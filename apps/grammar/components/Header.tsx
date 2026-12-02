@@ -59,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({
             <Music className="w-5 h-5" />
           </div>
           <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">
-            LyricGrammar
+            用歌词学语法
           </span>
         </div>
 

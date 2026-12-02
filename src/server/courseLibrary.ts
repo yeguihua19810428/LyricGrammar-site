@@ -1,7 +1,7 @@
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const coursesPath = path.join(process.cwd(), "src/lyric/data/userCourses.json");
+const coursesPath = path.join(process.cwd(), "apps/grammar/data/userCourses.json");
 const audioDir = path.join(process.cwd(), "public/audio");
 
 type StoredSong = {

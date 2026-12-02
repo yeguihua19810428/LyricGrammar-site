@@ -19,7 +19,7 @@ let catalogCache: LectureTemplate | null = null;
 
 async function lectureTemplate(): Promise<LectureTemplate> {
   if (catalogCache) return catalogCache;
-  const dataDir = path.join(process.cwd(), "src/lyric/data");
+  const dataDir = path.join(process.cwd(), "apps/grammar/data");
   const [points, bookRaw, songs] = await Promise.all([
     loadCoursewarePoints(),
     readFile(path.join(dataDir, "book-points.json"), "utf8"),

@@ -4,7 +4,7 @@ import { readUserCourses } from "./courseLibrary";
 import { readReviewFile } from "./explainReviews";
 import { mergeReviewsIntoPoints } from "@/lyric/utils/explainReviews.mjs";
 
-const dataDir = path.join(process.cwd(), "src/lyric/data");
+const dataDir = path.join(process.cwd(), "apps/grammar/data");
 const audioDir = path.join(process.cwd(), "public/audio");
 
 export type CatalogSong = {

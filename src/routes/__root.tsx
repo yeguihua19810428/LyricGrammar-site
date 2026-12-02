@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "LyricGrammar";
+const APP_NAME = "English is Fun";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "一边享受动听英文歌，一边沉浸掌握语法语义。同步双语歌词、句法透镜、卡拉OK填空与造句工坊。",
+          "English is Fun：用歌词学语法，以及词泡（六级核心词打飞机）。两件工具在同一个网站里，分开使用。",
       },
       { name: "theme-color", content: "#f59e0b" },
     ],
