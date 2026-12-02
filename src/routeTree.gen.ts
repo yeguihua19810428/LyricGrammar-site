@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CipaoRouteImport } from './routes/cipao'
+import { Route as GrammarRouteImport } from './routes/grammar'
 import { Route as ApiCheckSentenceRouteImport } from './routes/api/check-sentence'
 import { Route as ApiDeepseekKeyRouteImport } from './routes/api/deepseek-key'
 import { Route as ApiDeleteSongRouteImport } from './routes/api/delete-song'
@@ -22,6 +24,16 @@ import { Route as ApiSavedCoursesRouteImport } from './routes/api/saved-courses'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CipaoRoute = CipaoRouteImport.update({
+  id: '/cipao',
+  path: '/cipao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrammarRoute = GrammarRouteImport.update({
+  id: '/grammar',
+  path: '/grammar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCheckSentenceRoute = ApiCheckSentenceRouteImport.update({
@@ -67,6 +79,8 @@ const ApiSavedCoursesRoute = ApiSavedCoursesRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cipao': typeof CipaoRoute
+  '/grammar': typeof GrammarRoute
   '/api/check-sentence': typeof ApiCheckSentenceRoute
   '/api/deepseek-key': typeof ApiDeepseekKeyRoute
   '/api/delete-song': typeof ApiDeleteSongRoute
@@ -78,6 +92,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cipao': typeof CipaoRoute
+  '/grammar': typeof GrammarRoute
   '/api/check-sentence': typeof ApiCheckSentenceRoute
   '/api/deepseek-key': typeof ApiDeepseekKeyRoute
   '/api/delete-song': typeof ApiDeleteSongRoute
@@ -90,6 +106,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cipao': typeof CipaoRoute
+  '/grammar': typeof GrammarRoute
   '/api/check-sentence': typeof ApiCheckSentenceRoute
   '/api/deepseek-key': typeof ApiDeepseekKeyRoute
   '/api/delete-song': typeof ApiDeleteSongRoute
@@ -103,6 +121,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cipao'
+    | '/grammar'
     | '/api/check-sentence'
     | '/api/deepseek-key'
     | '/api/delete-song'
@@ -114,6 +134,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cipao'
+    | '/grammar'
     | '/api/check-sentence'
     | '/api/deepseek-key'
     | '/api/delete-song'
@@ -125,6 +147,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cipao'
+    | '/grammar'
     | '/api/check-sentence'
     | '/api/deepseek-key'
     | '/api/delete-song'
@@ -137,6 +161,8 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CipaoRoute: typeof CipaoRoute
+  GrammarRoute: typeof GrammarRoute
   ApiCheckSentenceRoute: typeof ApiCheckSentenceRoute
   ApiDeepseekKeyRoute: typeof ApiDeepseekKeyRoute
   ApiDeleteSongRoute: typeof ApiDeleteSongRoute
@@ -154,6 +180,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cipao': {
+      id: '/cipao'
+      path: '/cipao'
+      fullPath: '/cipao'
+      preLoaderRoute: typeof CipaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grammar': {
+      id: '/grammar'
+      path: '/grammar'
+      fullPath: '/grammar'
+      preLoaderRoute: typeof GrammarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/check-sentence': {
@@ -192,9 +232,9 @@ declare module '@tanstack/react-router' {
       parentRoute: typeof rootRouteImport
     }
     '/api/progress': {
-      id: '/api/progress',
-      path: '/api/progress',
-      fullPath: '/api/progress',
+      id: '/api/progress'
+      path: '/api/progress'
+      fullPath: '/api/progress'
       preLoaderRoute: typeof ApiProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -217,6 +257,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CipaoRoute: CipaoRoute,
+  GrammarRoute: GrammarRoute,
   ApiCheckSentenceRoute: ApiCheckSentenceRoute,
   ApiDeepseekKeyRoute: ApiDeepseekKeyRoute,
   ApiDeleteSongRoute: ApiDeleteSongRoute,

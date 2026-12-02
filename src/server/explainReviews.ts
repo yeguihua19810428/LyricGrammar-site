@@ -12,7 +12,7 @@ import {
   upsertReview,
 } from "@/lyric/utils/explainReviews.mjs";
 
-const dataDir = path.join(process.cwd(), "src/lyric/data");
+const dataDir = path.join(process.cwd(), "apps/grammar/data");
 
 export { REVIEW_FILE_NAME };
 

@@ -20,15 +20,15 @@ function browserModule(source: string): string {
 }
 
 const PLAYER_LIBS =
-  browserModule(readFileSync(path.join(process.cwd(), "src/lyric/utils/machineJudge.mjs"), "utf8")) +
+  browserModule(readFileSync(path.join(process.cwd(), "apps/grammar/utils/machineJudge.mjs"), "utf8")) +
   "\n" +
-  browserModule(readFileSync(path.join(process.cwd(), "src/lyric/utils/pointProgress.mjs"), "utf8")) +
+  browserModule(readFileSync(path.join(process.cwd(), "apps/grammar/utils/pointProgress.mjs"), "utf8")) +
   "\n" +
-  browserModule(readFileSync(path.join(process.cwd(), "src/lyric/utils/questMap.mjs"), "utf8")) +
+  browserModule(readFileSync(path.join(process.cwd(), "apps/grammar/utils/questMap.mjs"), "utf8")) +
   "\n" +
-  browserModule(readFileSync(path.join(process.cwd(), "src/lyric/utils/teachingVoice.mjs"), "utf8")) +
+  browserModule(readFileSync(path.join(process.cwd(), "apps/grammar/utils/teachingVoice.mjs"), "utf8")) +
   "\n" +
-  browserModule(readFileSync(path.join(process.cwd(), "src/lyric/utils/explainReviews.mjs"), "utf8"));
+  browserModule(readFileSync(path.join(process.cwd(), "apps/grammar/utils/explainReviews.mjs"), "utf8"));
 
 const PLAYER_PASS = readFileSync(path.join(process.cwd(), "src/server/studentPassClient.js"), "utf8");
 
@@ -1714,7 +1714,7 @@ export async function renderStudentHtml(preview: boolean): Promise<string> {
   const points = await loadCoursewarePoints();
   const explainEditor = Boolean(preview && isExplainEditorEnabled());
   const reviewStats = explainEditor ? await reviewProgress() : { total: 0, revised: 0 };
-  return renderPlayer(songs, await readDeepseekKey(), await readCoachPrompt(), media, JSON.parse(await readFile(path.join(process.cwd(), "src/lyric/data/lectures-exam.json"), "utf8")), JSON.parse(await readFile(path.join(process.cwd(), "src/lyric/data/book-points.json"), "utf8")), JSON.parse(await readFile(path.join(process.cwd(), "src/lyric/data/readings-40.json"), "utf8")).links, JSON.parse(await readFile(path.join(process.cwd(), "src/lyric/data/point-exam.json"), "utf8")), points, { explainEditor, reviewStats });
+  return renderPlayer(songs, await readDeepseekKey(), await readCoachPrompt(), media, JSON.parse(await readFile(path.join(process.cwd(), "apps/grammar/data/lectures-exam.json"), "utf8")), JSON.parse(await readFile(path.join(process.cwd(), "apps/grammar/data/book-points.json"), "utf8")), JSON.parse(await readFile(path.join(process.cwd(), "apps/grammar/data/readings-40.json"), "utf8")).links, JSON.parse(await readFile(path.join(process.cwd(), "apps/grammar/data/point-exam.json"), "utf8")), points, { explainEditor, reviewStats });
 }
 
 export async function buildOfflinePackage(): Promise<{ zip: Buffer; songCount: number }> {

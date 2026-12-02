@@ -22,8 +22,9 @@ describe("review overlay", () => {
       { id: "b", say: "旧的说法 B", bookName: "术语B", reason: "原因B" },
     ];
     const review = normalizeReview({ say: "这句这样写，是为了把口气拉近。", bookName: "术语A" }, "a", "2026-11-25T14:00:00+08:00");
-    assert.equal(review && review.humanRevised, true);
-    assert.equal(review && review.id, "a");
+    assert.ok(review);
+    assert.equal(review.humanRevised, true);
+    assert.equal(review.id, "a");
     const file = upsertReview(emptyReviewFile(2), review, 2, review.revisedAt);
     const merged = mergeReviewsIntoPoints(points, file);
     assert.equal(merged[0].say, "这句这样写，是为了把口气拉近。");

@@ -5,7 +5,7 @@ import path from "path";
 
 const root = "/workspace";
 const lyricDir = path.join(root, "artifacts/lyrics");
-const tree = JSON.parse(fs.readFileSync(path.join(root, "src/lyric/data/textbook.knowledge.json"), "utf8"));
+const tree = JSON.parse(fs.readFileSync(path.join(root, "apps/grammar/data/textbook.knowledge.json"), "utf8"));
 
 const catalog = [];
 function walk(node, trail) {
@@ -200,7 +200,7 @@ const out = {
   hit,
   points,
 };
-const dest = path.join(root, "src/lyric/data/syntax-by-point.json");
+const dest = path.join(root, "apps/grammar/data/syntax-by-point.json");
 fs.writeFileSync(dest, JSON.stringify(out));
 console.log(JSON.stringify({
   songs, unreadable, lines, unique: bucket.size, catalog: catalog.length, hit, mb: (fs.statSync(dest).size / 1048576).toFixed(1),

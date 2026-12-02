@@ -25,12 +25,16 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@/lyric/*": [
+        "./apps/grammar/*"
       ]
     },
     "allowImportingTsExtensions": true
   },
   "include": [
     "src",
-    "server"
+    "server",
+    "apps/grammar"
   ]
 }

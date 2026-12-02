@@ -3,4 +3,9 @@ node_modules/
 .github_repo
 .env
 .env.*
-src/lyric/data/.courseware-says-reviewed.*.tmp
+apps/grammar/data/.courseware-says-reviewed.*.tmp
+# Copied at dev/build from apps/cipao. Source of truth stays in the subproject.
+public/cipao/
+# Word pictures are optional and local. The game draws the English word when a file is missing.
+apps/cipao/img/
+*.bak

@@ -17,8 +17,10 @@ npm install
 echo
 echo "正在启动本地试用服务。"
 echo "启动后，用本机浏览器打开："
-echo "  学生页：http://127.0.0.1:8080/"
-echo "  改讲解：http://127.0.0.1:8080/?editExplain=1"
+echo "  首页：http://127.0.0.1:8080/"
+echo "  用歌词学语法：http://127.0.0.1:8080/grammar"
+echo "  改讲解：http://127.0.0.1:8080/grammar?editExplain=1"
+echo "  词泡：http://127.0.0.1:8080/cipao"
 echo "要停止服务，在这个终端里按 Ctrl+C。"
 echo
 
